@@ -62,7 +62,7 @@ services:
       MYSQL_ROOT_PASSWORD: stuffandthings
 ```
 ## The network
-I'm just specifying a network so things are consistent... and I'll have a range of predictable IPs available for services to fall into, which will matter in a bit...
+I'm just specifying a network so things are consistent... and I'll have a range of predictable IPs available for services to fall into, which will matter when we grant perms to mysql users.
 ```
 networks:
   net-generic:
@@ -78,7 +78,8 @@ There's a couple ways you could go about this (using a data volume for instance)
       - /SOME/PATH/mysql-00/m-00.cnf:/etc/mysql/conf.d/m-00.cnf
 ```
 `/SOME/PATH/mysql-00/data:/var/lib/mysql` is for mysql's data.
-`/SOME/PATH/mysql-00/m-00.cnf:/etc/mysql/conf.d/m-00.cnf` is going to be required to enable bin logging on the master and we're going to specify the `server-id` to ensure we're not fighting that later. These will be included via mysql's configuration that's already setup in the image. So create these files accordingly
+`/SOME/PATH/mysql-00/m-00.cnf:/etc/mysql/conf.d/m-00.cnf` is going to be required to enable bin logging on the master and we're going to specify the `server-id` to ensure we're not fighting that later. These (custom `*.cnf` files will be included via mysql's configuration that's already setup in the image. So create these files accordingly.
+
 **m-00.cnf (master)**
 ```
 [mysqld]
