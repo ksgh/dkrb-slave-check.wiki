@@ -10,3 +10,5 @@ With MySQL, `Seconds_Behind_Master` is never really accurate, but in most cases 
 
 I'm going to walk through an approach to this leveraging Docker which should make it easy to follow along and implement yourself if you like.
 
+### Next
+[Let's get MySQL setup and Replicating](https://github.com/ksgh/dkrb-slave-check/wiki/Getting-MySQL-Setup-and-Replicating)
