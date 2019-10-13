@@ -138,3 +138,5 @@ docker exec stacks_mysql-02_1 mysql -u root -pstuffandthings -e \
     "change master to master_host='mysql-00', master_user='repl', master_password='rep1f0rt3st', master_log_file='mysql-bin.000001', master_log_pos=4; start slave; select sleep(3) from dual; show slave status\G"
 ```
 If all has gone as expected you should see expected "show slave status" output with `mysql-00` as the master host.
+### Next
+[Bring up the Redis Service](https://github.com/ksgh/dkrb-slave-check/wiki/Bring-up-the-Redis-Service)
