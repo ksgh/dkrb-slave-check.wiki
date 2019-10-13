@@ -1,1 +1,0 @@
-[Next -> Bring up Redis](https://github.com/ksgh/dkrb-slave-check/wiki/Bring-up-the-Redis-Service)
