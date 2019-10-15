@@ -37,3 +37,5 @@ faf2a33ccc04        kshenk/redis:latest   "/usr/local/bin/redi…"   2 days ago 
 599504ec7954        mysql:5.7.27          "docker-entrypoint.s…"   2 days ago          Up 14 seconds       3306/tcp, 33060/tcp   stacks_mysql-02_1
 ```
 (Uptime/status is backwards here as I'm writing this spanning days)
+
+Next: [Light up the slave-check service](https://github.com/ksgh/dkrb-slave-check/wiki/Bring-in-the-slave-check-service)
