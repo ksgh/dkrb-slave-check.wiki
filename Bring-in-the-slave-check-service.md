@@ -68,5 +68,54 @@ services:
         max_attempts: 5
         window: 60s
 
-
 ```
+There's quite a few knobs to tweak here, and in my opinion it's much easier to do this with environment variables in regards to running this as a docker service than it would be to accept all this with argparse.
+
+So the important stuff:
+`SC_DOCKER_NODES: mysql-01,mysql-02`: We're going to be concerned with watching replication on our two slaves (note I'm using the node/host address as opposed to the service addresses)
+
+`SC_REDIS_HOST: redis`: Here I'm using the network alias. The only reason being I'm going to run one redis (standalone) node at any one point in time and the nodename could change. Any application addressing my redis service will likely be using this network alias as well as opposed to the nodename so this makes sense.
+
+`SC_REDIS_KEY_EXPIRE: 25`: This is another safeguard. The information in redis will expire after 25 seconds if we haven't been updating it. This way if something stops reporting slave status in it won't be possible for us to accidentally read _stale_ slave status information. Any external application can handle this however it wants.
+
+So we'll fire this one up:
+```
+docker-compose -f slave-check.yml up -d
+```
+You'll likely see something of the sort (depending on your docker version)
+```
+[~/sandbox/docker/stacks]: docker-compose -f slavestatus-docker.yml up -d
+WARNING: Some services (check) use the 'deploy' key, which will be ignored. Compose does not support 'deploy' configuration - use `docker stack deploy` to deploy to a swarm.
+WARNING: Found orphan containers (stacks_redis-00_1, stacks_mysql-00_1, stacks_mysql-01_1, stacks_mysql-02_1) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up.
+Creating stacks_check_1 ... done
+```
+So now that we have that up and running.....
+let's get the name of our redis service again
+```
+docker ps --filter name=redis --format '{{ .Names }}'
+stacks_redis-00_1
+```
+And we can check to see that we're reporting slave status in
+```
+docker exec stacks_redis-00_1 redis-cli get slave_status | base64 --decode | jq
+{
+  "status": "green",
+  "hosts": [
+    {
+      "seconds": 0,
+      "host": "mysql-01",
+      "datetime": "2019-10-15 01:10:16"
+    },
+    {
+      "seconds": 0,
+      "host": "mysql-02",
+      "datetime": "2019-10-15 01:10:16"
+    }
+  ],
+  "avg_seconds": 0,
+  "updated_at": "2019-10-15 01:10:16"
+}
+```
+Run that a couple times and you should notice the datetime/update_at is changing. We've got this rolling!
+
+Now, with your programming language of choice, you can access redis ask for the `slave_status` key, base64 decode it and make whatever decisions you need with this information.
