@@ -71,7 +71,7 @@ services:
 ```
 There's quite a few knobs to tweak here, and in my opinion it's much easier to do this with environment variables in regards to running this as a docker service than it would be to accept all this with argparse.
 
-So the important stuff:
+#### So the important stuff
 `SC_DOCKER_NODES: mysql-01,mysql-02`: We're going to be concerned with watching replication on our two slaves (note I'm using the node/host address as opposed to the service addresses)
 
 `SC_REDIS_HOST: redis`: Here I'm using the network alias. The only reason being I'm going to run one redis (standalone) node at any one point in time and the nodename could change. Any application addressing my redis service will likely be using this network alias as well as opposed to the nodename so this makes sense.
