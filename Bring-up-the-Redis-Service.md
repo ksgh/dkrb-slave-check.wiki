@@ -38,4 +38,5 @@ faf2a33ccc04        kshenk/redis:latest   "/usr/local/bin/redi…"   2 days ago 
 ```
 (Uptime/status is backwards here as I'm writing this spanning days)
 
-Next: [Light up the slave-check service](https://github.com/ksgh/dkrb-slave-check/wiki/Bring-in-the-slave-check-service)
+## Next
+[Light up the slave-check service](https://github.com/ksgh/dkrb-slave-check/wiki/Bring-in-the-slave-check-service)
