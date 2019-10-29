@@ -8,7 +8,7 @@ For instance. If you have a customer-facing front end reading data from secondar
 
 With MySQL, `Seconds_Behind_Master` is never really accurate, but in most cases it's probably good enough for use in decisions of sorts. If you need more accurate replication status there are other means of going about that which are out of scope here.
 
-I'm going to walk through an approach to this leveraging Docker which should make it easy to follow along and implement yourself if you like.
+I'm going to walk through an approach to this leveraging Docker Swarm which should make it easy to follow along and implement yourself if you like.
 
 ### Next
 [Let's get MySQL setup and Replicating](https://github.com/ksgh/dkrb-slave-check/wiki/Getting-MySQL-Setup-and-Replicating)
