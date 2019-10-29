@@ -7,16 +7,14 @@ So let's plant the redis.yml compose file and bring that service up:
 version: '3.1'
 
 networks:
-  net-generic:
-    ipam:
-      config:
-        - subnet: 172.18.0.0/24
+  mysql_net-generic:
+    external: true
 
 services:
   redis-00:
     image: kshenk/redis:latest
     networks:
-      net-generic:
+      mysql_net-generic:
         aliases:
           - redis
     restart: always
@@ -24,19 +22,10 @@ services:
       net.core.somaxconn: 1024
 ```
 ```
-docker-compose -f redis.yml up -d
+docker stack deploy -c redis.yml redis
 ```
 _(Keep in mind this is not secured as this is all for demonstration purposes)_
-
-a `docker ps` should show you something like the following:
-```
-CONTAINER ID        IMAGE                 COMMAND                  CREATED             STATUS              PORTS                 NAMES
-faf2a33ccc04        kshenk/redis:latest   "/usr/local/bin/redi…"   2 days ago          Up About a minute   6379/tcp              stacks_redis-00_1
-12992c81d28f        mysql:5.7.27          "docker-entrypoint.s…"   2 days ago          Up 14 seconds       3306/tcp, 33060/tcp   stacks_mysql-00_1
-214743b7a103        mysql:5.7.27          "docker-entrypoint.s…"   2 days ago          Up 16 seconds       3306/tcp, 33060/tcp   stacks_mysql-01_1
-599504ec7954        mysql:5.7.27          "docker-entrypoint.s…"   2 days ago          Up 14 seconds       3306/tcp, 33060/tcp   stacks_mysql-02_1
-```
-(Uptime/status is backwards here as I'm writing this spanning days)
+Our standalone redis service can exist anywhere within the swarm and it (in this case) won't really matter where.
 
 ## Next
 [Light up the slave-check service](https://github.com/ksgh/dkrb-slave-check/wiki/Bring-in-the-slave-check-service)
