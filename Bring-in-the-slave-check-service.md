@@ -3,7 +3,8 @@ Let's plant the `slave-check.yml` compose file:
 version: '3'
 
 networks:
-  net-generic:
+  mysql_net-generic:
+    external: true
 
 ## All env's passed in should be prefixed with "SC_"... with the exception of http(s)?_proxy (if required)
 ## Also see: https://docs.docker.com/compose/compose-file/#restart_policy
@@ -12,7 +13,7 @@ services:
   check:
     image: kshenk/slave-check:latest
     networks:
-      - net-generic
+      - mysql_net-generic
     environment:
       PS1: '[\[\e[1;32m\]\u\[\e[m\]@\[\e[1;32m\]slave-check\[\e[m\] \[\e[33m\]\w\[\e[m\]]# '
 
@@ -80,24 +81,21 @@ There's quite a few knobs to tweak here, and in my opinion it's much easier to d
 
 So we'll fire this one up:
 ```
-docker-compose -f slave-check.yml up -d
+docker stack deploy -c slave-check.yml slave
 ```
-You'll likely see something of the sort (depending on your docker version)
+You'll likely see something of the sort
 ```
-[~/sandbox/docker/stacks]: docker-compose -f slavestatus-docker.yml up -d
-WARNING: Some services (check) use the 'deploy' key, which will be ignored. Compose does not support 'deploy' configuration - use `docker stack deploy` to deploy to a swarm.
-WARNING: Found orphan containers (stacks_redis-00_1, stacks_mysql-00_1, stacks_mysql-01_1, stacks_mysql-02_1) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up.
-Creating stacks_check_1 ... done
+Creating service slave_check
 ```
 So now that we have that up and running.....
 let's get the name of our redis service again
 ```
-docker ps --filter name=redis --format '{{ .Names }}'
-stacks_redis-00_1
+[centos@node-01 ~]$ docker ps --filter name=redis --format '{{ .Names }}'
+redis_redis-00.1.a831m0adxxolcxqnkm8h4dlre
 ```
 And we can check to see that we're reporting slave status in
 ```
-docker exec stacks_redis-00_1 redis-cli get slave_status | base64 --decode | jq
+docker exec redis_redis-00.1.a831m0adxxolcxqnkm8h4dlre get slave_status | base64 --decode | jq
 {
   "status": "green",
   "hosts": [
