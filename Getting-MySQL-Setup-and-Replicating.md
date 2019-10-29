@@ -99,7 +99,7 @@ networks:
         - subnet: 10.9.0.0/24
 ```
 ## Volumes
-There's a couple ways you could go about this (using a data volume for instance). I just choose to use a bind-mount to a local directory on my machine. You will obviously have to replace `/SOME/PATH` to something that exists in your environment.
+There's a couple ways you could go about this (using a data volume for instance). I just choose to use a bind-mount to a local directory on my machine. You will obviously have to replace `/home/centos` to something that exists in your environment.
 ```
     volumes:
       - /home/centos/mysql/data:/var/lib/mysql
