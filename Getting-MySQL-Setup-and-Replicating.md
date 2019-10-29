@@ -1,5 +1,9 @@
 # Assuming you have Docker installed
-I'm not going to go through all that as there's enough information out there.
+I'm not going to go through all that as there's enough information out there. I used terraform to create 3 CentOS nodes: node-00, node-01, and node-02. Selinux disabled because it can be a PITA, and be sure you modify any security group you use to allow:
+* TCP 2377
+* TCP & UDP 7946
+* UDP 4789
+.... traffic between these nodes.
 
 # MySQL Setup
 First, we're going to pull an official mysql image from: https://hub.docker.com/_/mysql
@@ -7,7 +11,7 @@ First, we're going to pull an official mysql image from: https://hub.docker.com/
 docker pull mysql:5.7.27
 ```
 Now we can run containers/services from these images via `docker run` if we want, but it's just going to be easier to use a `docker-compose` file.
-## Setup `mysql.yml` docker-compose file
+## Setup `mysql.yml` docker stack file
 Write this file somewhere, then we'll explain what some of this means and why it's here.
 ```
 version: '3.1'
@@ -16,7 +20,7 @@ networks:
   net-generic:
     ipam:
       config:
-        - subnet: 172.18.0.0/24
+        - subnet: 10.9.0.0/24
 
 services:
   mysql-00:
